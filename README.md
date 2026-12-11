@@ -11,7 +11,7 @@ My solution to the Shortly URL shortening API challenge on Frontend Mentor.
 
 ## Links
 - Live Site: [Your live link here]
-- GitHub Repo: [Your repo link here]
+- GitHub Repo: https://github.com/Nax-Ed755/Class-project.git
 
 ## Built With
 - HTML
