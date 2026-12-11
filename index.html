@@ -1,187 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DevHire. — Tech Job Board | Okonkwo Blessed</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Shortly URL shortening API Challenge</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <h2>Dev<span>Hire.</span></h2>
-    <nav>
-      <a href="#jobsSection">Browse Jobs</a>
-      <a href="#howItWorks">How it Works</a>
-      <a href="#companiesSection">Companies</a>
-      <div class="nav-actions">
-        <button class="post-btn" onclick="openPostModal()">+ Post Job</button>
-        <button id="themeBtn" onclick="toggleDarkMode()">🌙 Dark</button>
-      </div>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <div class="hero-badge">⚡ 2026 Tech Talent Marketplace</div>
-    <h1>Land your next <span>developer role</span> faster</h1>
-    <p>Filter by Frontend, Backend, React, Fullstack, Mobile, or DevOps — and wipe out everything else in one click.</p>
-
-    <div class="hero-search">
-      <input type="text" id="search" placeholder="Search role, React, Python, company..." oninput="handleSearch(this.value)" />
-      <select id="locationFilter" onchange="handleLocation(this.value)">
-        <option value="">All Locations</option>
-        <option value="Remote">Remote</option>
-        <option value="Worldwide">Worldwide</option>
-        <option value="USA Only">USA Only</option>
-        <option value="UK Only">UK Only</option>
-        <option value="Nigeria / Remote">Nigeria / Remote</option>
-      </select>
-      <select id="contractFilter" onchange="handleContract(this.value)">
-        <option value="">All Job Types</option>
-        <option value="Full Time">Full Time</option>
-        <option value="Part Time">Part Time</option>
-        <option value="Contract">Contract</option>
-      </select>
+  <!-- Navbar -->
+  <header class="navbar container">
+    <div class="nav-left">
+      <a href="#" class="logo">
+        <img src="./images/logo.svg" alt="Shortly logo">
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+        <div class="mobile-btns">
+          <a href="#" class="login-link">Login</a>
+          <a href="#" class="cyan-btn full-width">Sign Up</a>
+        </div>
+      </nav>
     </div>
 
-    <div class="hero-stats">
-      <span><strong id="totalJobsStat">22</strong> Active Roles</span>
-      <span><strong id="totalCompaniesStat">20</strong> Hiring Companies</span>
-      <span><strong>Instant</strong> Category Filtering</span>
+    <div class="desktop-btns">
+      <a href="#" class="login-link">Login</a>
+      <a href="#" class="cyan-btn">Sign Up</a>
+    </div>
+
+    <div class="menu-icon" id="menuIcon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <div class="hero-text">
+      <h1>More than just shorter links</h1>
+      <p>Build your brand’s recognition and get detailed insights on how your links are performing.</p>
+      <a href="#shortener" class="cyan-btn big-btn">Get Started</a>
+    </div>
+    <div class="hero-img">
+      <img src="./images/illustration-working.svg" alt="Working illustration">
     </div>
   </section>
 
-  <main class="container" id="jobsSection">
-    <div class="category-strip" id="categoryStrip">
-      <span class="cat-label">Filter:</span>
-      <button class="cat-btn active" onclick="setCategory('All', this)">All Roles</button>
-      <button class="cat-btn" onclick="setCategory('Frontend', this)">Frontend</button>
-      <button class="cat-btn" onclick="setCategory('Backend', this)">Backend</button>
-      <button class="cat-btn" onclick="setCategory('React', this)">React</button>
-      <button class="cat-btn" onclick="setCategory('Fullstack', this)">Fullstack</button>
-      <button class="cat-btn" onclick="setCategory('Mobile', this)">Mobile Dev</button>
-      <button class="cat-btn" onclick="setCategory('DevOps', this)">DevOps & Cloud</button>
-      <button class="cat-btn" onclick="setCategory('UI/UX', this)">UI/UX Design</button>
-    </div>
-
-    <div class="filter-bar" id="filterBar">
-      <div class="tags-wrap" id="activeFilters"></div>
-      <button class="clear" onclick="clearAll()">Clear All ✕</button>
-    </div>
-
-    <div class="jobs-head">
-      <div class="view-tabs">
-        <button id="tabAll" class="tab-btn active" onclick="setView('all')">All Jobs <span id="jobCount">(22)</span></button>
-        <button id="tabSaved" class="tab-btn" onclick="setView('saved')">Saved ♥ <span id="savedCount">(0)</span></button>
+  <!-- Main Gray Section -->
+  <main class="main-section" id="shortener">
+    <div class="container">
+      
+      <!-- Form Box -->
+      <div class="form-container">
+        <form id="linkForm">
+          <div class="input-wrapper">
+            <input type="text" id="linkInput" placeholder="Shorten a link here...">
+            <p class="error-text" id="errorText">Please add a link</p>
+          </div>
+          <button type="submit" class="cyan-btn submit-btn" id="shortenBtn">Shorten It!</button>
+        </form>
       </div>
-      <select onchange="handleSort(this.value)">
-        <option value="newest">Sort: Newest First</option>
-        <option value="featured">Sort: Featured First</option>
-        <option value="title">Sort: Title (A - Z)</option>
-      </select>
-    </div>
 
-    <div id="jobList"></div>
+      <!-- Results List -->
+      <div class="results-container" id="resultsContainer"></div>
 
-    <div id="noResult">
-      <h3>No matching jobs found</h3>
-      <p style="margin: 8px 0 14px; color: var(--muted);">Try switching categories or clearing your active search filters.</p>
-      <b onclick="clearAll()">Reset all filters</b>
+      <!-- Statistics Section -->
+      <section class="statistics" id="features">
+        <div class="stats-title">
+          <h2>Advanced Statistics</h2>
+          <p>Track how your links are performing across the web with our advanced statistics dashboard.</p>
+        </div>
+
+        <div class="cards-wrapper">
+          <div class="line"></div>
+          
+          <div class="stat-card">
+            <div class="icon-circle">
+              <img src="./images/icon-brand-recognition.svg" alt="Brand Recognition">
+            </div>
+            <h3>Brand Recognition</h3>
+            <p>Boost your brand recognition with each click. Generic links don’t mean a thing. Branded links help instil confidence in your content.</p>
+          </div>
+
+          <div class="stat-card second-card">
+            <div class="icon-circle">
+              <img src="./images/icon-detailed-records.svg" alt="Detailed Records">
+            </div>
+            <h3>Detailed Records</h3>
+            <p>Gain insights into who is clicking your links. Knowing when and where people engage with your content helps inform better decisions.</p>
+          </div>
+
+          <div class="stat-card third-card">
+            <div class="icon-circle">
+              <img src="./images/icon-fully-customizable.svg" alt="Fully Customizable">
+            </div>
+            <h3>Fully Customizable</h3>
+            <p>Improve brand awareness and content discoverability through customizable links, supercharging audience engagement.</p>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 
-  <section class="section" id="howItWorks">
-    <h2>How DevHire Works</h2>
-    <div class="cards3">
-      <div class="card">
-        <h3>1. One-Click Category Isolation</h3>
-        <p>Select Frontend, Backend, or React to instantly hide unrelated roles and focus strictly on your tech stack.</p>
+  <!-- Boost Section -->
+  <section class="boost-section" id="pricing">
+    <h2>Boost your links today</h2>
+    <a href="#shortener" class="cyan-btn big-btn">Get Started</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="resources">
+    <div class="container footer-content">
+      <div class="footer-logo">
+        <img src="./images/logo.svg" alt="Shortly">
       </div>
-      <div class="card">
-        <h3>2. Persistent Bookmarks</h3>
-        <p>Save top opportunities to your shortlist—your saved roles stay stored automatically in your browser.</p>
+      
+      <div class="footer-links">
+        <h4>Features</h4>
+        <ul>
+          <li><a href="#">Link Shortening</a></li>
+          <li><a href="#">Branded Links</a></li>
+          <li><a href="#">Analytics</a></li>
+        </ul>
       </div>
-      <div class="card">
-        <h3>3. Direct In-App Apply</h3>
-        <p>Inspect compensation, stack requirements, and role details, then submit a fast application in seconds.</p>
+
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Developers</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="social-icons">
+        <a href="#"><img src="./images/icon-facebook.svg" alt="Facebook"></a>
+        <a href="#"><img src="./images/icon-twitter.svg" alt="Twitter"></a>
+        <a href="#"><img src="./images/icon-pinterest.svg" alt="Pinterest"></a>
+        <a href="#"><img src="./images/icon-instagram.svg" alt="Instagram"></a>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="companiesSection">
-    <h2>Top Companies Hiring Now</h2>
-    <div class="companies" id="companyPills"></div>
-  </section>
-
-  <section class="cta">
-    <h2>Hiring software engineers?</h2>
-    <p>Publish an open role directly to the board and reach Frontend, Backend, and React talent immediately.</p>
-    <button onclick="openPostModal()">+ Post a Job Listing</button>
-  </section>
-
-  <footer>
-    <strong>DevHire.</strong> — Capstone Web Project • Nnakwe Emmanuel • Built with Responsive HTML5, CSS3 & Vanilla JS
   </footer>
-
-  <div class="modal" id="jobModal" onclick="if(event.target===this) closeModal('jobModal')">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('jobModal')">✕</button>
-      <div id="modalContent"></div>
-    </div>
-  </div>
-
-  <div class="modal" id="postModal" onclick="if(event.target===this) closeModal('postModal')">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('postModal')">✕</button>
-      <h2>Post a New Tech Role</h2>
-      <form class="modal-form" onsubmit="addNewJob(event)">
-        <input type="text" id="newTitle" placeholder="Job Title (e.g. Senior React Developer)" required />
-        <div class="form-row">
-          <input type="text" id="newCompany" placeholder="Company Name" required />
-          <input type="text" id="newSalary" placeholder="Salary (e.g. $95k - $120k)" required />
-        </div>
-        <div class="form-row">
-          <select id="newRole">
-            <option value="Frontend">Frontend</option>
-            <option value="Backend">Backend</option>
-            <option value="Fullstack">Fullstack</option>
-            <option value="Mobile">Mobile</option>
-            <option value="DevOps">DevOps</option>
-            <option value="UI/UX">UI/UX</option>
-          </select>
-          <select id="newLevel">
-            <option value="Junior">Junior</option>
-            <option value="Midweight">Midweight</option>
-            <option value="Senior">Senior</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <select id="newContract">
-            <option value="Full Time">Full Time</option>
-            <option value="Part Time">Part Time</option>
-            <option value="Contract">Contract</option>
-          </select>
-          <select id="newLocation">
-            <option value="Remote">Remote</option>
-            <option value="Worldwide">Worldwide</option>
-            <option value="USA Only">USA Only</option>
-            <option value="UK Only">UK Only</option>
-            <option value="Nigeria / Remote">Nigeria / Remote</option>
-          </select>
-        </div>
-        <input type="text" id="newSkills" placeholder="Skills comma-separated (e.g. React, TypeScript, Tailwind)" required />
-        <textarea id="newDesc" rows="3" placeholder="Short role summary..." required></textarea>
-        <button type="submit" class="apply-btn">Publish Job Listing</button>
-      </form>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
 
   <script src="script.js"></script>
 </body>
 </html>
-
