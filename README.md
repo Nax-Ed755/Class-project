@@ -10,7 +10,7 @@ My solution to the Shortly URL shortening API challenge on Frontend Mentor.
 - Error message when submitting an empty input
 
 ## Links
-- Live Site: [Your live link here]
+- Live Site: https://nax-ed755.github.io/Class-project/
 - GitHub Repo: https://github.com/Nax-Ed755/Class-project.git
 
 ## Built With
