@@ -1,165 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  <title>Shortly URL shortening API Challenge</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#047857" />
+  <title>QuickSlip NG — Vendor Slips & POS Calculator</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <main class="wrap">
+    <header>
+      <button id="openHelp" class="icon-btn left" aria-label="Guide">?</button>
+      <button id="toggleTheme" class="icon-btn right" aria-label="Theme">🌙</button>
+      <div class="badge">⚡</div>
+      <h1>QuickSlip <span>NG</span></h1>
+      <p>Vendor invoices, profit math &amp; POS tools</p>
+    </header>
 
-  <!-- Navbar -->
-  <header class="navbar container">
-    <div class="nav-left">
-      <a href="#" class="logo">
-        <img src="./images/logo.svg" alt="Shortly logo">
-      </a>
-      <nav class="nav-menu" id="navMenu">
-        <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#resources">Resources</a></li>
-        </ul>
-        <div class="mobile-btns">
-          <a href="#" class="login-link">Login</a>
-          <a href="#" class="cyan-btn full-width">Sign Up</a>
-        </div>
-      </nav>
-    </div>
+    <nav class="tabs">
+      <button class="tab active" data-target="slipTab">Create Slip</button>
+      <button class="tab" data-target="ledgerTab">Daily Ledger</button>
+      <button class="tab" data-target="posTab">POS Agent</button>
+      <button class="tab" data-target="storeTab">Store &amp; Bank</button>
+    </nav>
 
-    <div class="desktop-btns">
-      <a href="#" class="login-link">Login</a>
-      <a href="#" class="cyan-btn">Sign Up</a>
-    </div>
-
-    <div class="menu-icon" id="menuIcon">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero container">
-    <div class="hero-text">
-      <h1>More than just shorter links</h1>
-      <p>Build your brand’s recognition and get detailed insights on how your links are performing.</p>
-      <a href="#shortener" class="cyan-btn big-btn">Get Started</a>
-    </div>
-    <div class="hero-img">
-      <img src="./images/illustration-working.svg" alt="Working illustration">
-    </div>
-  </section>
-
-  <!-- Main Gray Section -->
-  <main class="main-section" id="shortener">
-    <div class="container">
-      
-      <!-- Form Box -->
-      <div class="form-container">
-        <form id="linkForm">
-          <div class="input-wrapper">
-            <input type="text" id="linkInput" placeholder="Shorten a link here...">
-            <p class="error-text" id="errorText">Please add a link</p>
+    <section id="slipTab" class="pane active">
+      <div class="box">
+        <h3>1. Add Item</h3>
+        <div class="grid">
+          <div style="flex: 3;">
+            <label>Item Name</label>
+            <input type="text" id="itemName" placeholder="e.g. Cargo Pants" />
           </div>
-          <button type="submit" class="cyan-btn submit-btn" id="shortenBtn">Shorten It!</button>
-        </form>
+          <div style="flex: 1;">
+            <label>Qty</label>
+            <input type="number" id="itemQty" value="1" min="1" />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label>Unit Cost (₦)</label>
+            <input type="number" id="unitCost" placeholder="12000" />
+          </div>
+          <div>
+            <label>Packaging (₦)</label>
+            <input type="number" id="packCost" placeholder="500" />
+          </div>
+          <div>
+            <label>Profit (%)</label>
+            <input type="number" id="marginPct" value="25" />
+          </div>
+        </div>
+
+        <div class="mini-bar">
+          <span>Sell Price: <strong id="unitPreview">₦0</strong></span>
+          <span>Profit: <strong id="profitPreview" class="pos">₦0</strong></span>
+        </div>
+
+        <button id="addCartBtn" class="btn-solid">+ Add Item to Slip</button>
       </div>
 
-      <!-- Results List -->
-      <div class="results-container" id="resultsContainer"></div>
+      <div class="box">
+        <div class="flex-between">
+          <h3>2. Slip Items (<span id="cartCount">0</span>)</h3>
+          <button id="clearCartBtn" class="btn-link">Clear</button>
+        </div>
+        <ul id="cartList" class="items"></ul>
 
-      <!-- Statistics Section -->
-      <section class="statistics" id="features">
-        <div class="stats-title">
-          <h2>Advanced Statistics</h2>
-          <p>Track how your links are performing across the web with our advanced statistics dashboard.</p>
+        <div class="sep-top">
+          <div class="grid">
+            <div>
+              <label>Customer Name</label>
+              <input type="text" id="custName" placeholder="Optional" />
+            </div>
+            <div>
+              <label>Customer Phone</label>
+              <input type="text" id="custPhone" placeholder="Optional" />
+            </div>
+          </div>
+
+          <label>Delivery Fee (₦)</label>
+          <input type="number" id="deliveryFee" placeholder="3000" />
+
+          <label class="chk">
+            <input type="checkbox" id="levyChk" checked />
+            <span>Add ₦50 transfer levy (orders ₦10k+)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="line">
+          <span>Subtotal:</span>
+          <strong id="subTotal">₦0</strong>
+        </div>
+        <div class="line">
+          <span>Net Profit:</span>
+          <strong id="netProfit" class="pos">₦0</strong>
+        </div>
+        <hr />
+        <div class="line grand">
+          <span>Customer Total:</span>
+          <strong id="grandTotal">₦0</strong>
         </div>
 
-        <div class="cards-wrapper">
-          <div class="line"></div>
-          
-          <div class="stat-card">
-            <div class="icon-circle">
-              <img src="./images/icon-brand-recognition.svg" alt="Brand Recognition">
-            </div>
-            <h3>Brand Recognition</h3>
-            <p>Boost your brand recognition with each click. Generic links don’t mean a thing. Branded links help instil confidence in your content.</p>
-          </div>
-
-          <div class="stat-card second-card">
-            <div class="icon-circle">
-              <img src="./images/icon-detailed-records.svg" alt="Detailed Records">
-            </div>
-            <h3>Detailed Records</h3>
-            <p>Gain insights into who is clicking your links. Knowing when and where people engage with your content helps inform better decisions.</p>
-          </div>
-
-          <div class="stat-card third-card">
-            <div class="icon-circle">
-              <img src="./images/icon-fully-customizable.svg" alt="Fully Customizable">
-            </div>
-            <h3>Fully Customizable</h3>
-            <p>Improve brand awareness and content discoverability through customizable links, supercharging audience engagement.</p>
+        <div class="status-wrap">
+          <label>Payment Status:</label>
+          <div class="pills">
+            <button type="button" class="pill active" data-st="DUE">⏳ DUE</button>
+            <button type="button" class="pill" data-st="PART">🌗 DEPOSIT</button>
+            <button type="button" class="pill" data-st="PAID">✅ PAID</button>
           </div>
         </div>
-      </section>
 
-    </div>
+        <div id="depBox" class="dep-box" style="display:none;">
+          <div class="grid">
+            <div>
+              <label>Deposit Paid (₦)</label>
+              <input type="number" id="depPaid" placeholder="10000" />
+            </div>
+            <div class="bal-card">
+              <span>Balance Due</span>
+              <strong id="balDue" class="neg">₦0</strong>
+            </div>
+          </div>
+        </div>
+
+        <button id="receiptBtn" class="btn-hero">Generate &amp; Share Official Receipt 🧾</button>
+
+        <div class="btn-row">
+          <button id="copyQuoteBtn" class="btn-main">Copy WhatsApp Text 📋</button>
+          <button id="savePresetBtn" class="btn-outline">Save Item 💾</button>
+        </div>
+        <p id="toast" class="toast"></p>
+      </div>
+
+      <div class="box">
+        <div class="flex-between">
+          <h3>Saved Products</h3>
+          <button id="clearPresetsBtn" class="btn-link">Clear All</button>
+        </div>
+        <ul id="presetList" class="items"></ul>
+      </div>
+    </section>
+    <section id="ledgerTab" class="pane">
+      <div class="stats-row">
+        <div class="stat-tile">
+          <span>Today's Sales</span>
+          <strong id="daySales">₦0</strong>
+        </div>
+        <div class="stat-tile profit">
+          <span>Today's Profit</span>
+          <strong id="dayProfit">₦0</strong>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="flex-between">
+          <h3>Sales Log</h3>
+          <button id="clearLedgerBtn" class="btn-link">Reset</button>
+        </div>
+        <p class="muted">Receipts generated as <b>PAID</b> are logged here automatically.</p>
+        <ul id="ledgerList" class="items"></ul>
+      </div>
+    </section>
+
+    <section id="posTab" class="pane">
+      <div class="box">
+        <h3>POS Agent Calculator</h3>
+        <label>Transaction Type</label>
+        <select id="posType">
+          <option value="withdrawal">Cash Withdrawal</option>
+          <option value="transfer">Bank Transfer</option>
+        </select>
+
+        <label>Customer Amount (₦)</label>
+        <input type="number" id="posAmt" placeholder="10000" />
+
+        <div class="grid">
+          <div>
+            <label>Your Charge (₦)</label>
+            <input type="number" id="posFee" placeholder="200" />
+          </div>
+          <div>
+            <label>Terminal Charge (₦)</label>
+            <input type="number" id="termFee" placeholder="55" />
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="line">
+          <span>Total to Collect:</span>
+          <strong id="posCollect">₦0</strong>
+        </div>
+        <div class="line">
+          <span>Terminal Fee:</span>
+          <strong id="posDeduct" class="neg">-₦0</strong>
+        </div>
+        <hr />
+        <div class="line grand">
+          <span>Net Profit:</span>
+          <strong id="posNet" class="pos">₦0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="storeTab" class="pane">
+      <div class="box">
+        <h3>Store &amp; Bank Setup</h3>
+        <p class="muted">Saved locally on your phone for receipts and quotes.</p>
+
+        <label>Store Logo (Optional)</label>
+        <div class="grid" style="align-items:center;">
+          <input type="file" id="logoInput" accept="image/*" />
+          <button type="button" id="dropLogoBtn" class="btn-link" style="margin-bottom:10px;">Remove</button>
+        </div>
+        <div id="logoBox" class="logo-box" style="display:none;">
+          <img id="logoImg" alt="Logo" />
+        </div>
+
+        <label>Receipt Card Theme</label>
+        <select id="cardTheme">
+          <option value="emerald">Emerald &amp; Gold</option>
+          <option value="blush">Blush &amp; Champagne</option>
+          <option value="cobalt">Cobalt &amp; Cyan</option>
+          <option value="sunset">Sunset Terracotta</option>
+          <option value="thermal">Classic Thermal Paper</option>
+          <option value="navy">Royal Navy</option>
+          <option value="noir">Midnight Noir</option>
+          <option value="burgundy">Burgundy Rose</option>
+        </select>
+
+        <label>Store Name</label>
+        <input type="text" id="bizName" placeholder="e.g. Luxe Apparel Lagos" />
+
+        <label>Bank Name</label>
+        <input type="text" id="bankName" placeholder="e.g. Moniepoint / OPay / GTBank" />
+
+        <label>Account Number</label>
+        <input type="text" id="acctNum" maxlength="10" placeholder="0123456789" />
+
+        <label>Account Name</label>
+        <input type="text" id="acctName" placeholder="e.g. Luxe Apparel Ventures" />
+
+        <label>Footer Policy Note (Optional)</label>
+        <input type="text" id="policyNote" placeholder="e.g. No refunds after 48hrs" />
+
+        <button id="saveStoreBtn" class="btn-main" style="width:100%;">Save Details ✅</button>
+        <p id="storeToast" class="toast"></p>
+      </div>
+    </section>
   </main>
 
-  <!-- Boost Section -->
-  <section class="boost-section" id="pricing">
-    <h2>Boost your links today</h2>
-    <a href="#shortener" class="cyan-btn big-btn">Get Started</a>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer" id="resources">
-    <div class="container footer-content">
-      <div class="footer-logo">
-        <img src="./images/logo.svg" alt="Shortly">
+  <div id="helpModal" class="overlay" style="display:none;">
+    <div class="modal">
+      <div class="flex-between" style="border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:10px;">
+        <h3 style="margin:0;">How to Use QuickSlip</h3>
+        <button id="closeHelp" class="x-btn">×</button>
       </div>
-      
-      <div class="footer-links">
-        <h4>Features</h4>
-        <ul>
-          <li><a href="#">Link Shortening</a></li>
-          <li><a href="#">Branded Links</a></li>
-          <li><a href="#">Analytics</a></li>
-        </ul>
+      <div class="modal-scroll">
+        <div class="tip">
+          <h4>1. Save Your Store &amp; Bank</h4>
+          <p>Open <b>Store &amp; Bank</b> to enter your business name, bank account, policy note, logo, and receipt color.</p>
+        </div>
+        <div class="tip">
+          <h4>2. Add Items &amp; Calculate Profit</h4>
+          <p>Enter cost, packaging, quantity, and profit %, then tap <b>+ Add Item to Slip</b> to bundle multiple products.</p>
+        </div>
+        <div class="tip">
+          <h4>3. Due, Deposit, or Paid Receipts</h4>
+          <p>Use <b>DUE</b> before payment, <b>DEPOSIT</b> for part-payments, or <b>PAID</b> once money drops. Tap <b>Generate &amp; Share Official Receipt</b> to send to WhatsApp.</p>
+        </div>
+        <div class="tip">
+          <h4>4. Daily Ledger &amp; POS Tools</h4>
+          <p><b>PAID</b> receipts log automatically in <b>Daily Ledger</b>. Use <b>POS Agent</b> to calculate terminal profits.</p>
+        </div>
       </div>
-
-      <div class="footer-links">
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Developers</a></li>
-          <li><a href="#">Support</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-links">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Our Team</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="social-icons">
-        <a href="#"><img src="./images/icon-facebook.svg" alt="Facebook"></a>
-        <a href="#"><img src="./images/icon-twitter.svg" alt="Twitter"></a>
-        <a href="#"><img src="./images/icon-pinterest.svg" alt="Pinterest"></a>
-        <a href="#"><img src="./images/icon-instagram.svg" alt="Instagram"></a>
-      </div>
+      <button id="gotItBtn" class="btn-main" style="width:100%; margin-top:10px;">Got It</button>
     </div>
-  </footer>
+  </div>
 
-  <script src="script.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
